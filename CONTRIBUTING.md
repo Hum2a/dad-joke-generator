@@ -1,70 +1,34 @@
 # Contributing to Dad Joke Generator
 
-Thank you for considering contributing to the Dad Joke Generator! This document outlines the guidelines for contributing to this project.
+Thanks for helping. This is a small Ember app, so a focused change is easier to review than a wide one.
 
 ## Code of Conduct
 
-By participating in this project, you agree to maintain a respectful and inclusive environment for everyone.
+Participation is covered by the [Contributor Covenant](CODE_OF_CONDUCT.md).
 
-## How Can I Contribute?
+## Reporting bugs and ideas
 
-### Reporting Bugs
+- Bugs: use the bug report template and include steps, what you expected, and the browser.
+- Ideas: use the feature request template.
+- Security issues: follow [SECURITY.md](SECURITY.md). Do not file a public issue for a vulnerability.
+- How to run the app: see [SUPPORT.md](SUPPORT.md) and the README.
 
-If you find a bug, please create an issue with the following information:
-- A clear title and description
-- Steps to reproduce the issue
-- Expected behavior vs actual behavior
-- Screenshots (if applicable)
-- Environment details (browser, OS, etc.)
+## Pull requests
 
-### Suggesting Enhancements
+1. Fork [Hum2a/dad-joke-generator](https://github.com/Hum2a/dad-joke-generator) and clone your fork.
+2. Create a branch from `master`: `git checkout -b feature/short-name`.
+3. Install and run the app (see the README). Node.js 18 or newer is required.
+4. Make the change. Match the style already in the file you touch.
+5. Run `npm test` (lint and QUnit). Fix failures before you push.
+6. Open a pull request against `master` and fill in the pull request template.
 
-If you have an idea for an enhancement, please create an issue with:
-- A clear title and description of your suggestion
-- How the enhancement would benefit users
-- Any relevant mockups or examples
+Keep pull requests limited to one change. UI work should say what a visitor sees before and after.
 
-### Pull Requests
+## Development notes
 
-1. Fork the repository
-2. Create a new branch (`git checkout -b feature/amazing-feature`)
-3. Make your changes
-4. Run the tests (`npm test`)
-5. Commit your changes (`git commit -m 'Add some amazing feature'`)
-6. Push to the branch (`git push origin feature/amazing-feature`)
-7. Open a Pull Request
+- `npm start` serves the app at http://localhost:4200.
+- `npm run lint:fix` can clean many style issues. Re-run `npm test` afterwards.
+- The page visitors use is `app/templates/application.hbs` and `app/controllers/application.js`. The `jokes` route is not shown, because the application template has no `{{outlet}}`.
+- There are no environment variables and no secrets to configure.
 
-## Development Process
-
-### Setting up the Development Environment
-
-1. Clone the repository
-   ```
-   git clone https://github.com/your-username/dad-joke-generator.git
-   ```
-2. Install dependencies
-   ```
-   npm install
-   ```
-3. Start the development server
-   ```
-   npm run start
-   ```
-
-### Code Style
-
-- Follow the existing code style
-- Use meaningful variable names
-- Write comments for complex logic
-- Make sure your code passes linting (`npm run lint`)
-
-### Testing
-
-- Write tests for new features
-- Make sure all tests pass before submitting a PR (`npm test`)
-
-## License
-
-By contributing, you agree that your contributions will be licensed under the same license as the project.
-
-Thank you for contributing to Dad Joke Generator! 
+By contributing, you agree that your work is licensed under the [MIT License](LICENSE).

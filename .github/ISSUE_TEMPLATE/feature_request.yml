@@ -1,0 +1,29 @@
+name: Feature request
+description: Suggest a small improvement to Dad Joke Generator.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is missing?
+      description: The joke, the button, or the page as it works today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What should it do?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: This stays a single-page joke app. I am not asking for accounts or a backend.
+          required: true
