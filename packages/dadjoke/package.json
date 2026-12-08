@@ -1,0 +1,71 @@
+{
+  "name": "@hum2a/dadjoke",
+  "version": "0.1.0",
+  "description": "A typed, zero-dependency dad joke client for the browser, Node, and the terminal. Random jokes, search, and an offline fallback.",
+  "keywords": [
+    "dad",
+    "joke",
+    "dadjoke",
+    "icanhazdadjoke",
+    "cli",
+    "humor"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "Humza Butt",
+    "url": "https://github.com/Hum2a"
+  },
+  "homepage": "https://dadjokes.humza.website",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hum2a/dad-joke-generator.git",
+    "directory": "packages/dadjoke"
+  },
+  "bugs": {
+    "url": "https://github.com/Hum2a/dad-joke-generator/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "dadjoke": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.3",
+    "tsup": "^8.5.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  }
+}

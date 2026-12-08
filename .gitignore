@@ -5,6 +5,10 @@
 
 # Dependencies
 /node_modules/
+node_modules/
+
+# Package build output
+/packages/*/dist/
 /.pnp
 .pnp.js
 yarn.lock

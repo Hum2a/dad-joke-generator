@@ -1,14 +1,14 @@
 /* Modern Reset & Variables */
 :root {
-  --primary: #FF6B6B;
-  --secondary: #4ECDC4;
-  --accent: #FFE66D;
+  --primary: #ff6b6b;
+  --secondary: #4ecdc4;
+  --accent: #ffe66d;
   --background: #f7f9fc;
   --text: #2d3436;
 }
 
 body {
-  font-family: 'Poppins', sans-serif;
+  font-family: Poppins, sans-serif;
   background: var(--background);
   margin: 0;
   min-height: 100vh;
@@ -39,7 +39,7 @@ header::before {
 .logo {
   width: 180px;
   height: auto;
-  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+  filter: drop-shadow(0 4px 8px rgb(0 0 0 / 10%));
   transition: transform 0.3s ease;
 }
 
@@ -60,7 +60,8 @@ main {
   background: white;
   padding: 2.5rem;
   border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 10%);
+  animation: fade-in 0.5s ease-out;
   max-width: 600px;
   width: 100%;
   text-align: center;
@@ -97,7 +98,7 @@ button {
 button:hover {
   background: var(--primary);
   transform: scale(1.05);
-  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  box-shadow: 0 5px 15px rgb(0 0 0 / 20%);
 }
 
 /* Footer */
@@ -110,19 +111,16 @@ footer {
 }
 
 /* Animations */
-@keyframes fadeIn {
+@keyframes fade-in {
   from {
     opacity: 0;
     transform: translateY(20px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
-}
-
-.joke-card {
-  animation: fadeIn 0.5s ease-out;
 }
 
 /* Loading State */
@@ -141,6 +139,12 @@ footer {
 }
 
 @keyframes thinking {
-  0%, 100% { transform: translate(-50%, -50%) rotate(0deg); }
-  50% { transform: translate(-50%, -50%) rotate(15deg); }
+  0%,
+  100% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  50% {
+    transform: translate(-50%, -50%) rotate(15deg);
+  }
 }
