@@ -11,12 +11,12 @@ export default class ApplicationController extends Controller {
     this.isLoading = true;
     try {
       const response = await fetch('https://icanhazdadjoke.com/', {
-        headers: { Accept: 'application/json' }
+        headers: { Accept: 'application/json' },
       });
       const data = await response.json();
       this.joke = data.joke;
     } catch (error) {
-      this.joke = "Even dad jokes fail sometimes! Try again? 😅";
+      this.joke = 'Even dad jokes fail sometimes! Try again? 😅';
     } finally {
       this.isLoading = false;
     }

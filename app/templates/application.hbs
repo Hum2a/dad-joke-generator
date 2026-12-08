@@ -1,12 +1,12 @@
 <header>
-  <img src="/file.png" alt="Dad Joke Generator Logo" class="logo" />
+  <img src="/file.png" alt="Dad Joke Generator" class="logo" />
   <h1>Dad Joke Generator</h1>
 </header>
 
 <main>
   <div class="joke-card {{if this.isLoading 'loading'}}">
     <p>{{this.joke}}</p>
-    <button {{on "click" this.loadNewJoke}}>
+    <button type="button" {{on "click" this.loadNewJoke}}>
       {{if this.isLoading "Finding a Dad Joke..." "Tell Me Another One! 😄"}}
     </button>
   </div>
