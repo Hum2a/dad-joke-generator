@@ -1,109 +1,137 @@
-# Dad Joke Generator 👨‍👦 🤣
+# Dad Joke Generator
 
-A fun, interactive web application that generates hilarious dad jokes on demand. Perfect for lightening the mood or annoying your friends and family with terrible puns.
+A small Ember.js app that serves one clean dad joke at a time, with a button for the next groaner.
 
-![Dad Joke Generator](public/file.png)
+<p align="center">
+  <img src="public/file.png" alt="Dad Joke Generator logo: a cartoon dad in glasses and a striped tie" width="280">
+</p>
 
-## ✨ Features
+<p align="center">
+  <a href="https://github.com/Hum2a/dad-joke-generator/actions/workflows/ci.yml"><img src="https://github.com/Hum2a/dad-joke-generator/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-yellow.svg" alt="MIT License"></a>
+  <a href="https://emberjs.com/"><img src="https://img.shields.io/badge/Ember.js-6-e04e39.svg" alt="Ember.js 6"></a>
+</p>
 
-- **Random Dad Jokes**: Get a fresh dad joke with a single click
-- **Clean UI**: Simple, responsive design that works on all devices
-- **Fast Loading**: Lightweight application with minimal dependencies
-- **Offline Support**: Access jokes even without internet connection
+## Contents
 
-## 🚀 Live Demo
+- [About](#about)
+- [Features](#features)
+- [Tech stack](#tech-stack)
+- [Getting started](#getting-started)
+- [Scripts](#scripts)
+- [Project structure](#project-structure)
+- [Deployment](#deployment)
+- [Contributing](#contributing)
+- [Licence](#licence)
+- [Contact](#contact)
 
-[Check out the Dad Joke Generator here!](https://your-username.github.io/dad-joke-generator)
+## About
 
-## 🛠️ Built With
+Open the app and you get a starter joke. **Tell Me Another One!** asks the [icanhazdadjoke](https://icanhazdadjoke.com/api) API for a new one and shows it on a single card. If the request fails, the card shows a short fallback line instead of an empty page.
 
-- [Ember.js](https://emberjs.com/) - The web framework used
-- [icanhazdadjoke API](https://icanhazdadjoke.com/api) - Dad joke provider
-- Modern JavaScript (ES6+)
-- Responsive CSS design
+The screen you see is the application template (`app/templates/application.hbs`), driven by `app/controllers/application.js`. A `jokes` route also fetches a joke, but the application template does not render an `{{outlet}}`, so that route is not part of the page visitors use.
 
-## 🏗️ Getting Started
+The joke text needs a network call. There is no offline cache.
 
-These instructions will help you set up a copy of the project on your local machine for development and testing purposes.
+## Features
+
+- A joke on first load, then a new one on each click
+- A loading label while the request is in flight
+- A friendly message when the API cannot be reached
+- A responsive card layout, logo, and Poppins type
+- Favicons, a web app manifest, and basic Open Graph tags in `app/index.html`
+- GitHub Actions for lint, tests, and a production build
+
+## Tech stack
+
+- [Ember.js](https://emberjs.com/) 6 (Octane) and Ember CLI 6
+- [icanhazdadjoke API](https://icanhazdadjoke.com/api) (`Accept: application/json`)
+- QUnit and ember-qunit
+- ESLint, ember-template-lint, Stylelint, and Prettier
+- GitHub Actions and the `gh-pages` branch for static hosting
+
+## Getting started
 
 ### Prerequisites
 
 - [Git](https://git-scm.com/)
-- [Node.js](https://nodejs.org/) (v14 or higher)
-- [npm](https://www.npmjs.com/) (comes with Node.js)
-- [Ember CLI](https://cli.emberjs.com/release/)
+- [Node.js](https://nodejs.org/) 18 or newer (`engines` in `package.json`)
+- npm (included with Node.js)
 
-### Installation
+Ember CLI is a local dev dependency. You do not need a global install.
 
-1. Clone the repository
-   ```
-   git clone https://github.com/your-username/dad-joke-generator.git
-   ```
+### Install
 
-2. Navigate to the project directory
-   ```
-   cd dad-joke-generator
-   ```
-
-3. Install dependencies
-   ```
-   npm install
-   ```
-
-4. Start the development server
-   ```
-   npm run start
-   ```
-
-5. Open your browser and navigate to `http://localhost:4200`
-
-## 🧪 Running Tests
-
-Run the test suite with:
-```
-npm run test
+```bash
+git clone https://github.com/Hum2a/dad-joke-generator.git
+cd dad-joke-generator
+npm install
 ```
 
-Or run tests with live reloading:
-```
-npm run test:ember -- --server
-```
+### Environment variables
 
-## 📦 Building for Production
+None. The browser calls `https://icanhazdadjoke.com/` directly. Do not put API keys in this repo; this app does not use any.
 
-Build the application for production:
-```
-npm run build
+### Run
+
+```bash
+npm start
 ```
 
-The build artifacts will be stored in the `dist/` directory.
+Then open [http://localhost:4200](http://localhost:4200).
 
-## 🚢 Deployment
+## Scripts
 
-The application can be deployed to GitHub Pages using:
+| Command | What it does |
+| --- | --- |
+| `npm start` | Development server with live reload (`ember serve`) |
+| `npm test` | Lint and the QUnit suite together |
+| `npm run test:ember` | Ember tests only |
+| `npm run test:ember -- --server` | Tests in the browser, re-run on change |
+| `npm run lint` | JavaScript, templates, and CSS |
+| `npm run lint:fix` | Apply automatic lint fixes |
+| `npm run build` | Production build written to `dist/` |
+| `npm run deploy` | Production build, then publish `dist/` to the `gh-pages` branch |
+
+`npm test` is what CI runs for the test job, and it includes lint. A lint failure fails the suite.
+
+## Project structure
+
+```text
+app/
+  controllers/application.js   Joke text, loading flag, fetch action
+  routes/jokes.js              Extra route that also fetches a joke
+  templates/application.hbs    Header, joke card, and footer
+  styles/app.css               Layout and colour variables
+  index.html                   Title, meta tags, favicons
+config/                        Ember environment and browser targets
+public/                        Logo, favicons, manifest, robots.txt
+tests/                         QUnit route test and test harness
+.github/workflows/             CI and GitHub Pages deploy
 ```
-npm run deploy
-```
 
-## 🤝 Contributing
+## Deployment
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+Pushes to `master` or `main` run [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml): install, lint, test, `npm run build`, then publish `dist/` to the `gh-pages` branch with [JamesIves/github-pages-deploy-action](https://github.com/JamesIves/github-pages-deploy-action). You can also run that workflow by hand from the Actions tab.
 
-1. Fork the Project
-2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the Branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+`npm run deploy` does the same publish from your machine with the `gh-pages` package. You need permission to push the `gh-pages` branch.
 
-## 📝 License
+`rootURL` in `config/environment.js` is `/`. A project site served from `/dad-joke-generator/` needs that value (and the absolute asset paths in `app/index.html`) updated before the built files will load. That change is application config, not something this README turns on by itself.
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+GitHub Pages was not responding at `https://hum2a.github.io/dad-joke-generator/` when this file was written, so there is no live demo link here.
 
-## 🙏 Acknowledgments
+## Contributing
 
-- Thanks to [icanhazdadjoke.com](https://icanhazdadjoke.com/) for providing the dad joke API
-- All the dads out there who continue to inspire us with their questionable humor
+Issues and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before you open one. This project follows the [Contributor Covenant](CODE_OF_CONDUCT.md).
 
----
+Questions about using the app belong in [SUPPORT.md](SUPPORT.md). Security reports belong in [SECURITY.md](SECURITY.md). Release notes are in [CHANGELOG.md](CHANGELOG.md).
 
-<p align="center">Made with ❤️ and terrible humor</p>
+## Licence
+
+MIT. See [LICENSE](LICENSE).
+
+## Contact
+
+[Humza Butt](https://github.com/Hum2a) — [Hum2a/dad-joke-generator](https://github.com/Hum2a/dad-joke-generator).
+
+Joke text is provided by [icanhazdadjoke.com](https://icanhazdadjoke.com/).
