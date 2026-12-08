@@ -3,4 +3,4 @@ User-agent: *
 Allow: /
 
 # Sitemap location
-Sitemap: https://your-username.github.io/dad-joke-generator/sitemap.xml
+Sitemap: https://dadjokes.humza.website/sitemap.xml
