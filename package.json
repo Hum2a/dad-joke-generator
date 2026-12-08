@@ -11,6 +11,7 @@
     "test": "tests"
   },
   "scripts": {
+    "deploy:cloudflare": "ember build --environment=production && wrangler deploy",
     "build": "ember build --environment=production",
     "lint": "concurrently \"npm:lint:*(!fix)\" --names \"lint:\"",
     "lint:css": "stylelint \"**/*.css\"",
