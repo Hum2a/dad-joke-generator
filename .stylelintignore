@@ -4,5 +4,8 @@
 # compiled output
 /dist/
 
+# standalone npm package
+/packages/
+
 # addons
 /.node_modules.ember-try/

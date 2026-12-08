@@ -4,6 +4,9 @@
 # compiled output
 /dist/
 
+# standalone npm package (own toolchain)
+/packages/
+
 # misc
 /coverage/
 !.*
