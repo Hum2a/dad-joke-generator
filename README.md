@@ -21,6 +21,7 @@ A small Ember.js app that serves one clean dad joke at a time, with a button for
 - [Scripts](#scripts)
 - [Project structure](#project-structure)
 - [Deployment](#deployment)
+- [Releasing](#releasing)
 - [Contributing](#contributing)
 - [Licence](#licence)
 - [Contact](#contact)
@@ -119,6 +120,12 @@ Pushes to `master` or `main` run [`.github/workflows/deploy.yml`](.github/workfl
 `rootURL` in `config/environment.js` is `/`. A project site served from `/dad-joke-generator/` needs that value (and the absolute asset paths in `app/index.html`) updated before the built files will load. That change is application config, not something this README turns on by itself.
 
 GitHub Pages was not responding at `https://hum2a.github.io/dad-joke-generator/` when this file was written, so there is no live demo link here.
+
+## Releasing
+
+`@hum2a/dadjoke` (in `packages/dadjoke`) is published by [`.github/workflows/release.yml`](.github/workflows/release.yml). From the **Actions** tab, run **Release**, pick a bump (`patch`, `minor`, or `major`; `patch` is the default), and leave **dry run** off. The workflow installs, tests, typechecks, builds, bumps the package version, publishes to npm, pushes the version commit and tag to `master`, and opens a GitHub Release with generated notes. Turn **dry run** on to do all of that except the npm publish, the git push, and the GitHub Release.
+
+One-time setup on npmjs.com: open **@hum2a/dadjoke → Settings → Trusted publisher → GitHub Actions** and set owner `Hum2a`, repository `dad-joke-generator`, workflow filename `release.yml`, and no environment. The package is already on npm (`0.1.0`), so that form is available. If the `NPM_TOKEN` repository secret exists, the workflow uses it until trusted publishing is configured.
 
 ## Contributing
 

@@ -77,30 +77,16 @@ npx @hum2a/dadjoke --offline
 
 ## Publishing
 
-This package is not published from a laptop token in CI. [`.github/workflows/release.yml`](../../.github/workflows/release.yml) publishes with [npm trusted publishing](https://docs.npmjs.com/trusted-publishers) (OIDC, `--provenance --access public`) when a GitHub Release is published. Do not add an `NPM_TOKEN`.
+Releases are cut from GitHub Actions, not by hand-editing the version and publishing a GitHub Release. [`.github/workflows/release.yml`](../../.github/workflows/release.yml) is **workflow_dispatch** only. Run **Release** from the Actions tab, pick `patch`, `minor`, or `major`, and the job bumps this package, publishes with [npm trusted publishing](https://docs.npmjs.com/trusted-publishers) (`--provenance --access public`), pushes the commit and `vX.Y.Z` tag to `master`, and opens the GitHub Release.
 
-npm only shows the Trusted Publisher form after the package exists, so the **first** publish is local. Later releases go through GitHub.
-
-```bash
-cd packages/dadjoke
-npm ci
-npm run build
-npm login
-npm publish --access public --provenance
-```
-
-Then on npmjs.com open **@hum2a/dadjoke → Settings → Trusted Publisher → GitHub Actions** and set:
+On npmjs.com open **@hum2a/dadjoke → Settings → Trusted Publisher → GitHub Actions** and set:
 
 - Organization or user: `Hum2a`
 - Repository: `dad-joke-generator`
 - Workflow filename: `release.yml`
 - Environment name: leave empty
 
-For every later version, bump `version` in `packages/dadjoke/package.json`, merge to `master`, and publish a GitHub Release whose tag matches that version (for example `v0.2.0`). The release workflow checks out that commit and runs:
-
-```bash
-npm publish --access public --provenance
-```
+A repository secret named `NPM_TOKEN` is optional. When it is set, the workflow passes it as `NODE_AUTH_TOKEN` so a publish works before trusted publishing is saved.
 
 ## License
 
