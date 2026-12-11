@@ -1,54 +1,164 @@
 name: Release
 
-# Publish @hum2a/dadjoke when a GitHub Release is published.
+# Cut and publish @hum2a/dadjoke (packages/dadjoke) on demand.
 #
-# The package has to exist on npm before a trusted publisher can be saved.
-# First publish (once, from a maintainer machine, not from this workflow):
+# Run from the Actions tab. Pick patch, minor, or major. The job bumps
+# packages/dadjoke/package.json, publishes to npm, pushes the version
+# commit and tag to master (this repo's default branch), and opens a
+# GitHub Release for that tag.
 #
-#   cd packages/dadjoke
-#   npm ci
-#   npm run build
-#   npm login
-#   npm publish --access public --provenance
-#
-# Then on npmjs.com open @hum2a/dadjoke → Settings → Trusted Publisher → GitHub Actions:
+# Auth is npm trusted publishing (OIDC). On npmjs.com:
+#   @hum2a/dadjoke → Settings → Trusted Publisher → GitHub Actions
 #   Organization or user: Hum2a
 #   Repository: dad-joke-generator
 #   Workflow filename: release.yml
-#   Environment name: (leave empty; this job sets none)
+#   Environment name: leave empty
 #
-# This job authenticates with OIDC (id-token: write). Do not add an NPM_TOKEN.
-# npm 11.5.1 or newer is required for trusted publishing. Provenance is
-# requested explicitly with --provenance. The version published is the
-# version already committed in packages/dadjoke/package.json; this workflow
-# does not bump it.
+# If the NPM_TOKEN repository secret is set, it is passed as
+# NODE_AUTH_TOKEN so a publish still works before trusted publishing
+# is configured. An empty secret is ignored so OIDC can be used.
 
 on:
-  release:
-    types: [published]
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Semver bump to apply to @hum2a/dadjoke
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+        default: patch
+      dry_run:
+        description: Run every step except npm publish, git push, and the GitHub Release
+        type: boolean
+        default: false
 
 permissions:
   id-token: write
-  contents: read
+  contents: write
+
+concurrency:
+  group: release-npm-${{ github.repository }}
+  cancel-in-progress: false
 
 jobs:
   publish:
+    name: Publish @hum2a/dadjoke
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     defaults:
       run:
         working-directory: packages/dadjoke
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: master
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
           cache: npm
           cache-dependency-path: packages/dadjoke/package-lock.json
-      - run: npm ci
+
+      - name: Install dependencies
+        run: npm ci
+
       # Node 22's bundled npm is older than the OIDC trusted-publishing client.
-      - run: npm install -g npm@^11.5.1
-      - run: npm test
-      - run: npm run typecheck
-      - run: npm run build
-      - run: npm publish --access public --provenance
+      - name: Install a current npm
+        run: npm install -g npm@latest
+
+      - name: Test
+        run: npm test
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build
+
+      - name: Refuse a dirty working tree
+        run: |
+          set -euo pipefail
+          dirty="$(git status --porcelain)"
+          if [ -n "$dirty" ]; then
+            echo "::error::Working tree is dirty after install and build. Refusing to bump or publish."
+            printf '%s\n' "$dirty"
+            exit 1
+          fi
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Bump version
+        env:
+          BUMP: ${{ inputs.bump }}
+        run: |
+          set -euo pipefail
+          case "$BUMP" in
+            patch|minor|major) ;;
+            *)
+              echo "::error::Invalid bump '$BUMP'. Expected patch, minor, or major."
+              exit 1
+              ;;
+          esac
+          npm version "$BUMP"
+
+      - name: Fail if this version is already on npm
+        run: |
+          set -euo pipefail
+          name="$(node -p "require('./package.json').name")"
+          version="$(node -p "require('./package.json').version")"
+          if npm view "${name}@${version}" version > /dev/null 2>&1; then
+            echo "::error::${name}@${version} is already published on npm. Refusing to publish it again."
+            exit 1
+          fi
+          echo "${name}@${version} is not on npm yet."
+
+      - name: Publish to npm
+        if: ${{ inputs.dry_run != true }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${NODE_AUTH_TOKEN:-}" ]; then
+            unset NODE_AUTH_TOKEN
+            echo "NPM_TOKEN is not set. Publishing with npm trusted publishing (OIDC)."
+          else
+            echo "NPM_TOKEN is set. Publishing with NODE_AUTH_TOKEN."
+          fi
+          npm publish --access public --provenance
+
+      - name: Push version commit and tag
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          set -euo pipefail
+          version="$(node -p "require('./package.json').version")"
+          git push origin HEAD:master
+          git push origin "v${version}"
+
+      - name: Create GitHub Release
+        if: ${{ inputs.dry_run != true }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version="$(node -p "require('./package.json').version")"
+          gh release create "v${version}" \
+            --repo "${GITHUB_REPOSITORY}" \
+            --target master \
+            --title "v${version}" \
+            --generate-notes
+
+      - name: Dry run summary
+        if: ${{ inputs.dry_run == true }}
+        run: |
+          set -euo pipefail
+          version="$(node -p "require('./package.json').version")"
+          echo "Dry run complete for v${version}. Skipped npm publish, git push, and GitHub Release."
