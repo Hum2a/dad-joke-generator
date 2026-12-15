@@ -1,6 +1,6 @@
 # Dad Joke Generator
 
-A small Ember.js app that serves one clean dad joke at a time, with a button for the next groaner.
+An absolutely unhinged React + Vite dad joke machine (DAD JOKE OVERDRIVE), live at https://dadjokes.humza.website. Visual chaos from React Bits (Aurora, Particles, SplitText, BlurText, Magnet, ClickSpark, SpotlightCard, GradientText, ShinyText — see src/components/react-bits/NOTICE.md). Jokes from icanhazdadjoke with search, history, copy/share and keyboard controls (Space/N/C). The @hum2a/dadjoke npm package in packages/dadjoke is unchanged.
 
 <p align="center">
   <img src="public/file.png" alt="Dad Joke Generator logo: a cartoon dad in glasses and a striped tie" width="280">
@@ -9,7 +9,7 @@ A small Ember.js app that serves one clean dad joke at a time, with a button for
 <p align="center">
   <a href="https://github.com/Hum2a/dad-joke-generator/actions/workflows/ci.yml"><img src="https://github.com/Hum2a/dad-joke-generator/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-yellow.svg" alt="MIT License"></a>
-  <a href="https://emberjs.com/"><img src="https://img.shields.io/badge/Ember.js-6-e04e39.svg" alt="Ember.js 6"></a>
+  <a href="https://reactbits.dev/"><img src="https://img.shields.io/badge/React_Bits-ec4899.svg" alt="React Bits"></a>
 </p>
 
 ## Contents
@@ -45,7 +45,7 @@ The joke text needs a network call. There is no offline cache.
 
 ## Tech stack
 
-- [Ember.js](https://emberjs.com/) 6 (Octane) and Ember CLI 6
+- [Ember.js](https://reactbits.dev/) 6 (Octane) and Ember CLI 6
 - [icanhazdadjoke API](https://icanhazdadjoke.com/api) (`Accept: application/json`)
 - QUnit and ember-qunit
 - ESLint, ember-template-lint, Stylelint, and Prettier
