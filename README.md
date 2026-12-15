@@ -113,13 +113,18 @@ tests/                         QUnit route test and test harness
 
 ## Deployment
 
-Pushes to `master` or `main` run [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml): install, lint, test, `npm run build`, then publish `dist/` to the `gh-pages` branch with [JamesIves/github-pages-deploy-action](https://github.com/JamesIves/github-pages-deploy-action). You can also run that workflow by hand from the Actions tab.
+The site at https://dadjokes.humza.website is deployed by [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) (Cloudflare Workers static assets, configured in `wrangler.jsonc`). It runs automatically on pushes to `master` that touch the app, and can be activated any time — this is the way agents should deploy, no local Wrangler auth needed:
 
-`npm run deploy` does the same publish from your machine with the `gh-pages` package. You need permission to push the `gh-pages` branch.
+```bash
+gh workflow run deploy.yml --repo Hum2a/dad-joke-generator
+gh run watch --repo Hum2a/dad-joke-generator
+```
 
-`rootURL` in `config/environment.js` is `/`. A project site served from `/dad-joke-generator/` needs that value (and the absolute asset paths in `app/index.html`) updated before the built files will load. That change is application config, not something this README turns on by itself.
+or use **Actions → Deploy → Run workflow** in GitHub. The workflow installs, lints, tests, builds, runs `wrangler deploy`, then smoke-checks that the live page serves the current build.
 
-GitHub Pages was not responding at `https://hum2a.github.io/dad-joke-generator/` when this file was written, so there is no live demo link here.
+One-time setup (repo owner): add repository secrets `CLOUDFLARE_API_TOKEN` (Workers edit permission) and `CLOUDFLARE_ACCOUNT_ID` in **Settings → Secrets and variables → Actions**. Until they exist the workflow fails at the secret check with a clear message, after build/test pass. Never put these values in chat, commits or issues.
+
+Local fallback for someone with Wrangler auth: `npm run deploy:cloudflare`.
 
 ## Releasing
 
