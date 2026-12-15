@@ -1,0 +1,1 @@
+React Bits components in src/components/react-bits are copied from https://reactbits.dev (David Haz), MIT + Commons Clause: free to use in this website, components themselves may not be sold/redistributed as a library.
